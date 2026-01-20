@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <title>2-sonli IMA</title>
+  <style>
+    body {font-family: 'Arial', sans-serif; margin:0; background:#f0f2f5; color:#333;}
+    header {background:#0a3d62; color:#fff; padding:15px; text-align:center;}
+    nav {background:#1e3799; display:flex; justify-content:center; gap:10px; padding:10px; flex-wrap:wrap;}
+    nav button, .login button, input[type=file] {background:#60a3bc; border:none; padding:10px 15px; color:#fff; cursor:pointer; border-radius:5px; font-weight:bold; transition:0.3s;}
+    nav button:hover, .login button:hover, input[type=file]:hover {background:#3c6382;}
+    section {display:none; padding:20px;}
+    section.active {display:block;}
+    .card {background:#fff; padding:15px; margin-bottom:15px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.15);}
+    input, select, textarea {width:100%; padding:8px; margin:5px 0; border:1px solid #ccc; border-radius:4px;}
+    .preview-img {width:700px; height:500px; object-fit:cover; border-radius:8px; margin:10px 0; box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+    .image-container {display:flex; flex-wrap:wrap; gap:5px;}
+    .image-wrapper {display:flex; gap:20px; margin:20px 0; padding:15px; background:#f9f9f9; border-radius:8px;}
+    .image-content {flex:1; display:flex; flex-direction:column;}
+    .image-menu {background:#007bff; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer; align-self:flex-start; margin-top:10px;}
+    .image-menu:hover {background:#0056b3;}
+    .menu-options {display:none; margin-top:10px; padding:10px; background:#fff; border:1px solid #ddd; border-radius:4px;}
+    .menu-options.show {display:block;}
+    .login {max-width:300px; margin:50px auto; background:#fff; padding:20px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.15);}
+    .hidden {display:none;}
+    .logout {background:#e55039; border:none; color:#fff; padding:8px 12px; border-radius:5px; font-weight:bold; cursor:pointer; margin:10px 0; transition:0.3s;}
+    .logout:hover {background:#eb2f06;}
+    button.olymp {background:#78e08f; color:#fff; border:none; padding:8px 12px; border-radius:4px; cursor:pointer; margin-top:5px;}
+    button.olymp:hover {background:#38ada9;}
+  </style>
+</head>
+<body>
+<header>
+  <h1>2-sonli IMA Platformasi</h1>
+</header>
+<div id="login" class="login">
+  <h3>Kirish</h3>
+  <input type="password" id="password" placeholder="Parol kiriting" />
+  <button onclick="login()">Kirish</button>
+</div>
+<div id="main" class="hidden">
+  <button class="logout" onclick="logout()">Chiqish</button>
+  <nav>
+    <button onclick="showSection('about')">Biz haqimizda</button>
+    <button onclick="showSection('news')">Yangiliklar</button>
+    <button onclick="showSection('olympiad')">Olimpiadalar</button>
+    <button onclick="showSection('schedule')">Dars jadvali</button>
+    <button onclick="showSection('students')">O'quvchilar</button>
+  </nav>
+
+  <section id="about" class="active">
+    <div class="card">
+      <h3>Biz haqimizda</h3>
+      <div id="aboutTeacherTools" style="display:none;">
+        <label>Rasm yuklang:</label>
+        <input type="file" accept="image/*" id="aboutImageInput" onchange="previewAboutImage(event)" />
+        <img id="aboutPreview" class="preview-img" style="display:none;">
+        <textarea id="aboutComment" placeholder="Rasm haqida izoh yozing..." style="display:none;"></textarea>
+        <button id="aboutAddBtn" onclick="addAboutImage()" style="display:none; background:#28a745; margin-top:10px;">Rasmni Qo'shish</button>
+      </div>
+      <div id="aboutImgs"></div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="card">
+      <h3>Yangiliklar</h3>
+      <div id="newsTeacherTools" style="display:none;">
+        <label>Rasm yuklang:</label>
+        <input type="file" accept="image/*" id="newsImageInput" onchange="previewNewsImage(event)" />
+        <img id="newsPreview" class="preview-img" style="display:none;">
+        <textarea id="newsComment" placeholder="Rasm haqida izoh yozing..." style="display:none;"></textarea>
+        <button id="newsAddBtn" onclick="addNewsImage()" style="display:none; background:#28a745; margin-top:10px;">Rasmni Qo'shish</button>
+      </div>
+      <div id="newsImgs"></div>
+    </div>
+  </section>
+
+  <section id="olympiad">
+    <div class="card">
+      <h3>Olimpiadalar</h3>
+      <p>Olimpiadalar platformasiga o'tish uchun quyidagi tugmani bosing:</p>
+      <button style="background:#ff9800; padding:12px 20px; font-size:16px; border-radius:8px;" onclick="goToOlympiad()">🏆 Olimpiadalar Platformasiga O'tish</button>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <div class="card">
+      <h3>Dars jadvali</h3>
+      <div id="scheduleTeacherTools" style="display:none;">
+        <label>Rasm yuklang:</label>
+        <input type="file" accept="image/*" id="scheduleImageInput" onchange="previewScheduleImage(event)" />
+        <img id="schedulePreview" class="preview-img" style="display:none;">
+        <textarea id="scheduleComment" placeholder="Rasm haqida izoh yozing..." style="display:none;"></textarea>
+        <button id="scheduleAddBtn" onclick="addScheduleImage()" style="display:none; background:#28a745; margin-top:10px;">Rasmni Qo'shish</button>
+      </div>
+      <div id="scheduleImgs"></div>
+    </div>
+  </section>
+
+  <section id="students">
+    <div class="card">
+      <h3>O'quvchilar</h3>
+      <div id="studentsTeacherTools" style="display:none;">
+        <label>Rasm yuklang:</label>
+        <input type="file" accept="image/*" id="studentsImageInput" onchange="previewStudentsImage(event)" />
+        <img id="studentsPreview" class="preview-img" style="display:none;">
+        <textarea id="studentsComment" placeholder="Rasm haqida izoh yozing..." style="display:none;"></textarea>
+        <button id="studentsAddBtn" onclick="addStudentsImage()" style="display:none; background:#28a745; margin-top:10px;">Rasmni Qo'shish</button>
+      </div>
+      <div id="studentsImgs"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+  let role = '';
+
+  function previewAboutImage(event) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('aboutPreview').src = e.target.result;
+        document.getElementById('aboutPreview').style.display = 'block';
+        document.getElementById('aboutComment').style.display = 'block';
+        document.getElementById('aboutAddBtn').style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  function previewNewsImage(event) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('newsPreview').src = e.target.result;
+        document.getElementById('newsPreview').style.display = 'block';
+        document.getElementById('newsComment').style.display = 'block';
+        document.getElementById('newsAddBtn').style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  function previewScheduleImage(event) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('schedulePreview').src = e.target.result;
+        document.getElementById('schedulePreview').style.display = 'block';
+        document.getElementById('scheduleComment').style.display = 'block';
+        document.getElementById('scheduleAddBtn').style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  function previewStudentsImage(event) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('studentsPreview').src = e.target.result;
+        document.getElementById('studentsPreview').style.display = 'block';
+        document.getElementById('studentsComment').style.display = 'block';
+        document.getElementById('studentsAddBtn').style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  function addAboutImage() {
+    const img = document.getElementById('aboutPreview');
+    const comment = document.getElementById('aboutComment').value;
+    if (img.src) {
+      const container = document.getElementById('aboutImgs');
+      const wrapper = document.createElement('div');
+      wrapper.className = 'image-wrapper';
+      
+      const newImg = document.createElement('img');
+      newImg.src = img.src;
+      newImg.className = 'preview-img';
+      
+      const contentDiv = document.createElement('div');
+      contentDiv.className = 'image-content';
+      
+      const commentDiv = document.createElement('p');
+      commentDiv.textContent = comment || 'Izoh yo\'q';
+      commentDiv.style.margin = '0 0 10px 0';
+      commentDiv.style.fontStyle = 'italic';
+      
+      const menuBtn = document.createElement('button');
+      menuBtn.className = 'image-menu';
+      menuBtn.textContent = '...';
+      menuBtn.onclick = function(e) {
+        e.stopPropagation();
+        const menu = contentDiv.querySelector('.menu-options');
+        menu.classList.toggle('show');
+      };
+      
+      const menuOptions = document.createElement('div');
+      menuOptions.className = 'menu-options';
+      
+      const deleteBtn = document.createElement('button');
+      deleteBtn.textContent = '❌ O\'chirish';
+      deleteBtn.style.background = '#dc3545';
+      deleteBtn.style.color = 'white';
+      deleteBtn.style.border = 'none';
+      deleteBtn.style.padding = '8px 12px';
+      deleteBtn.style.borderRadius = '4px';
+      deleteBtn.style.cursor = 'pointer';
+      deleteBtn.style.width = '100%';
+      deleteBtn.onclick = function() { wrapper.remove(); };
+      
+      menuOptions.appendChild(deleteBtn);
+      contentDiv.appendChild(commentDiv);
+      contentDiv.appendChild(menuBtn);
+      contentDiv.appendChild(menuOptions);
+      
+      wrapper.appendChild(newImg);
+      wrapper.appendChild(contentDiv);
+      container.appendChild(wrapper);
+      
+      img.style.display = 'none';
+      document.getElementById('aboutComment').value = '';
+      document.getElementById('aboutComment').style.display = 'none';
+      document.getElementById('aboutAddBtn').style.display = 'none';
+      document.getElementById('aboutImageInput').value = '';
+    }
+  }
+
+  function addNewsImage() {
+    const img = document.getElementById('newsPreview');
+    const comment = document.getElementById('newsComment').value;
+    if (img.src) {
+      const container = document.getElementById('newsImgs');
+      const wrapper = document.createElement('div');
+      wrapper.className = 'image-wrapper';
+      
+      const newImg = document.createElement('img');
+      newImg.src = img.src;
+      newImg.className = 'preview-img';
+      
+      const contentDiv = document.createElement('div');
+      contentDiv.className = 'image-content';
+      
+      const commentDiv = document.createElement('p');
+      commentDiv.textContent = comment || 'Izoh yo\'q';
+      commentDiv.style.margin = '0 0 10px 0';
+      commentDiv.style.fontStyle = 'italic';
+      
+      const menuBtn = document.createElement('button');
+      menuBtn.className = 'image-menu';
+      menuBtn.textContent = '...';
+      menuBtn.onclick = function(e) {
+        e.stopPropagation();
+        const menu = contentDiv.querySelector('.menu-options');
+        menu.classList.toggle('show');
+      };
+      
+      const menuOptions = document.createElement('div');
+      menuOptions.className = 'menu-options';
+      
+      const deleteBtn = document.createElement('button');
+      deleteBtn.textContent = '❌ O\'chirish';
+      deleteBtn.style.background = '#dc3545';
+      deleteBtn.style.color = 'white';
+      deleteBtn.style.border = 'none';
+      deleteBtn.style.padding = '8px 12px';
+      deleteBtn.style.borderRadius = '4px';
+      deleteBtn.style.cursor = 'pointer';
+      deleteBtn.style.width = '100%';
+      deleteBtn.onclick = function() { wrapper.remove(); };
+      
+      menuOptions.appendChild(deleteBtn);
+      contentDiv.appendChild(commentDiv);
+      contentDiv.appendChild(menuBtn);
+      contentDiv.appendChild(menuOptions);
+      
+      wrapper.appendChild(newImg);
+      wrapper.appendChild(contentDiv);
+      container.appendChild(wrapper);
+      
+      img.style.display = 'none';
+      document.getElementById('newsComment').value = '';
+      document.getElementById('newsComment').style.display = 'none';
+      document.getElementById('newsAddBtn').style.display = 'none';
+      document.getElementById('newsImageInput').value = '';
+    }
+  }
+
+  function addScheduleImage() {
+    const img = document.getElementById('schedulePreview');
+    const comment = document.getElementById('scheduleComment').value;
+    if (img.src) {
+      const container = document.getElementById('scheduleImgs');
+      const wrapper = document.createElement('div');
+      wrapper.className = 'image-wrapper';
+      
+      const newImg = document.createElement('img');
+      newImg.src = img.src;
+      newImg.className = 'preview-img';
+      
+      const contentDiv = document.createElement('div');
+      contentDiv.className = 'image-content';
+      
+      const commentDiv = document.createElement('p');
+      commentDiv.textContent = comment || 'Izoh yo\'q';
+      commentDiv.style.margin = '0 0 10px 0';
+      commentDiv.style.fontStyle = 'italic';
+      
+      const menuBtn = document.createElement('button');
+      menuBtn.className = 'image-menu';
+      menuBtn.textContent = '...';
+      menuBtn.onclick = function(e) {
+        e.stopPropagation();
+        const menu = contentDiv.querySelector('.menu-options');
+        menu.classList.toggle('show');
+      };
+      
+      const menuOptions = document.createElement('div');
+      menuOptions.className = 'menu-options';
+      
+      const deleteBtn = document.createElement('button');
+      deleteBtn.textContent = '❌ O\'chirish';
+      deleteBtn.style.background = '#dc3545';
+      deleteBtn.style.color = 'white';
+      deleteBtn.style.border = 'none';
+      deleteBtn.style.padding = '8px 12px';
+      deleteBtn.style.borderRadius = '4px';
+      deleteBtn.style.cursor = 'pointer';
+      deleteBtn.style.width = '100%';
+      deleteBtn.onclick = function() { wrapper.remove(); };
+      
+      menuOptions.appendChild(deleteBtn);
+      contentDiv.appendChild(commentDiv);
+      contentDiv.appendChild(menuBtn);
+      contentDiv.appendChild(menuOptions);
+      
+      wrapper.appendChild(newImg);
+      wrapper.appendChild(contentDiv);
+      container.appendChild(wrapper);
+      
+      img.style.display = 'none';
+      document.getElementById('scheduleComment').value = '';
+      document.getElementById('scheduleComment').style.display = 'none';
+      document.getElementById('scheduleAddBtn').style.display = 'none';
+      document.getElementById('scheduleImageInput').value = '';
+    }
+  }
+
+  function addStudentsImage() {
+    const img = document.getElementById('studentsPreview');
+    const comment = document.getElementById('studentsComment').value;
+    if (img.src) {
+      const container = document.getElementById('studentsImgs');
+      const wrapper = document.createElement('div');
+      wrapper.className = 'image-wrapper';
+      
+      const newImg = document.createElement('img');
+      newImg.src = img.src;
+      newImg.className = 'preview-img';
+      
+      const contentDiv = document.createElement('div');
+      contentDiv.className = 'image-content';
+      
+      const commentDiv = document.createElement('p');
+      commentDiv.textContent = comment || 'Izoh yo\'q';
+      commentDiv.style.margin = '0 0 10px 0';
+      commentDiv.style.fontStyle = 'italic';
+      
+      const menuBtn = document.createElement('button');
+      menuBtn.className = 'image-menu';
+      menuBtn.textContent = '...';
+      menuBtn.onclick = function(e) {
+        e.stopPropagation();
+        const menu = contentDiv.querySelector('.menu-options');
+        menu.classList.toggle('show');
+      };
+      
+      const menuOptions = document.createElement('div');
+      menuOptions.className = 'menu-options';
+      
+      const deleteBtn = document.createElement('button');
+      deleteBtn.textContent = '❌ O\'chirish';
+      deleteBtn.style.background = '#dc3545';
+      deleteBtn.style.color = 'white';
+      deleteBtn.style.border = 'none';
+      deleteBtn.style.padding = '8px 12px';
+      deleteBtn.style.borderRadius = '4px';
+      deleteBtn.style.cursor = 'pointer';
+      deleteBtn.style.width = '100%';
+      deleteBtn.onclick = function() { wrapper.remove(); };
+      
+      menuOptions.appendChild(deleteBtn);
+      contentDiv.appendChild(commentDiv);
+      contentDiv.appendChild(menuBtn);
+      contentDiv.appendChild(menuOptions);
+      
+      wrapper.appendChild(newImg);
+      wrapper.appendChild(contentDiv);
+      container.appendChild(wrapper);
+      
+      img.style.display = 'none';
+      document.getElementById('studentsComment').value = '';
+      document.getElementById('studentsComment').style.display = 'none';
+      document.getElementById('studentsAddBtn').style.display = 'none';
+      document.getElementById('studentsImageInput').value = '';
+    }
+  }
+
+  function saveData() {
+    document.querySelectorAll('textarea, input[type=text], select').forEach((el, i) => {
+      localStorage.setItem('school_' + i, el.value);
+    });
+  }
+
+  function loadData() {
+    document.querySelectorAll('textarea, input[type=text], select').forEach((el, i) => {
+      const val = localStorage.getItem('school_' + i);
+      if (val !== null) el.value = val;
+    });
+  }
+
+  window.onload = function(){
+    const savedRole = localStorage.getItem('userRole');
+    if (savedRole) {
+      role = savedRole;
+      document.getElementById('login').style.display = 'none';
+      document.getElementById('main').classList.remove('hidden');
+      if (role === 'student') {
+        document.querySelectorAll('textarea, input[type=file], select:not(.olymp), input:not(.olymp)').forEach(e => e.disabled = true);
+        document.querySelectorAll('[id$="TeacherTools"]').forEach(e => e.style.display = 'none');
+      } else {
+        document.querySelectorAll('[id$="TeacherTools"]').forEach(e => e.style.display = 'block');
+      }
+    }
+    loadData();
+  };
+
+  function login() {
+    const p = document.getElementById('password').value;
+    if (p === 'Oqtuvchi234') role = 'teacher';
+    else if (p === 'Oquvchi123') role = 'student';
+    else return alert('Noto\'g\'ri parol');
+    localStorage.setItem('userRole', role);
+    document.getElementById('login').style.display = 'none';
+    document.getElementById('main').classList.remove('hidden');
+
+    if (role === 'student') {
+      document.querySelectorAll('textarea, input[type=file], select:not(.olymp), input:not(.olymp)').forEach(e => e.disabled = true);
+      document.querySelectorAll('[id$="TeacherTools"]').forEach(e => e.style.display = 'none');
+    } else {
+      document.querySelectorAll('[id$="TeacherTools"]').forEach(e => e.style.display = 'block');
+    }
+  }
+
+  function showSection(id) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function logout() {
+    localStorage.removeItem('userRole');
+    role = '';
+    document.getElementById('login').style.display = 'block';
+    document.getElementById('main').classList.add('hidden');
+    document.getElementById('password').value = '';
+  }
+
+  function goToOlympiad() {
+    window.location.href = 'makatab patformasi.html';
+  }
+
+  document.addEventListener('input', saveData);
+</script>
+</body>
+</html>
