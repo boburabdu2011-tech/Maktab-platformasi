@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Olimpiadalar</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: #f0f2f5; color: #333; line-height: 1.6; }
+        
+        header { background: linear-gradient(135deg, #1e3a8a 0%, #2d5cb8 100%); color: white; padding: 25px 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        header h1 { font-size: 26px; font-weight: 600; }
+        
+        .header-top { display: flex; justify-content: space-between; align-items: center; }
+        .home-btn { background: #ef4444; color: white; border: none; padding: 10px 16px; cursor: pointer; font-weight: 600; border-radius: 6px; transition: all 0.3s; font-size: 14px; }
+        .home-btn:hover { background: #dc2626; transform: translateY(-2px); }
+        
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 15px; }
+        .title { text-align: center; font-size: 28px; margin-bottom: 30px; color: #1e3a8a; font-weight: 600; }
+        
+        .olympiads { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+        .card { background: white; border: 1px solid #e5e7eb; padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); transition: all 0.3s; }
+        .card:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.12); transform: translateY(-4px); }
+        .card-title { font-size: 18px; font-weight: 600; color: #1e3a8a; margin-bottom: 15px; border-bottom: 2px solid #dbeafe; padding-bottom: 10px; }
+        
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; color: #1e3a8a; }
+        .form-group input, .form-group select { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; font-size: 14px; border-radius: 6px; font-family: inherit; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: #1e3a8a; box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1); }
+        
+        .button-group { display: flex; gap: 10px; margin-top: 15px; }
+        .submit-btn { flex: 1; padding: 11px; background: #1e3a8a; color: white; border: none; cursor: pointer; font-weight: 600; font-size: 14px; border-radius: 6px; transition: all 0.3s; }
+        .submit-btn:hover { background: #1e40af; transform: translateY(-2px); }
+        .home-menu-btn { flex: 1; padding: 11px; background: #10b981; color: white; border: none; cursor: pointer; font-weight: 600; font-size: 14px; border-radius: 6px; transition: all 0.3s; }
+        .home-menu-btn:hover { background: #059669; transform: translateY(-2px); }
+        
+        .message { margin: 10px 0; padding: 12px; font-size: 14px; border-left: 4px solid #d1d5db; border-radius: 6px; font-weight: 500; }
+        .success { background: #f0fdf4; border-left-color: #10b981; color: #059669; }
+        .error { background: #fef2f2; border-left-color: #ef4444; color: #dc2626; }
+        
+        .olympiad-list { background: white; border: 1px solid #e5e7eb; padding: 20px; margin-top: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .olympiad-list h3 { font-size: 18px; margin-bottom: 15px; color: #1e3a8a; font-weight: 600; border-bottom: 2px solid #dbeafe; padding-bottom: 10px; }
+        .list-item { padding: 12px; background: #f9fafb; margin: 6px 0; border: 1px solid #e5e7eb; font-size: 14px; border-radius: 6px; transition: all 0.2s; }
+        .list-item:hover { background: #f3f4f6; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <h1>Olimpiadalar Platformasi</h1>
+            <button class="home-btn" onclick="goToSchoolPlatform()">← Asosiy Menyuga</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 class="title">Olimpiadalar Ro'yxati</h2>
+        
+        <div class="olympiads">
+            <!-- STEAM Olimpiadasi -->
+            <div class="card">
+                <div class="card-title">🚀 STEAM Olimpiadasi</div>
+                <form id="steamForm">
+                    <div class="form-group">
+                        <label>FISh (To'liq Ismi Sharifi):</label>
+                        <input type="text" id="steamFISH" placeholder="Familiya Ismi Sharifi" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Sinf Tanlang:</label>
+                        <select id="steamClass" required>
+                            <option value="">-- Tanlang --</option>
+                            <option value="5">5-sinf</option>
+                            <option value="6">6-sinf</option>
+                            <option value="7">7-sinf</option>
+                            <option value="8">8-sinf</option>
+                            <option value="9">9-sinf</option>
+                            <option value="10">10-sinf</option>
+                            <option value="11">11-sinf</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Fan Tanlang:</label>
+                        <select id="steamSubject" required>
+                            <option value="">-- Tanlang --</option>
+                            <option value="matematika">Matematika</option>
+                            <option value="informatika">Informatika</option>
+                            <option value="biologiya">Biologiya</option>
+                            <option value="fizika">Fizika</option>
+                            <option value="geografiya">Geografiya</option>
+                        </select>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="button" class="submit-btn" onclick="submitSteam()">Ro'yxatdan O'tish</button>
+                        <button type="button" class="home-menu-btn" onclick="goToSchoolPlatform()">Orqaga</button>
+                    </div>
+                </form>
+                <div id="steamMessage"></div>
+            </div>
+
+            <!-- Al-Xorazimiy Olimpiadasi -->
+            <div class="card">
+                <div class="card-title">📐 Al-Xorazimiy Olimpiadasi</div>
+                <form id="alKhorezmiForm">
+                    <div class="form-group">
+                        <label>FISh (To'liq Ismi Sharifi):</label>
+                        <input type="text" id="alKhFISH" placeholder="Familiya Ismi Sharifi" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Sinf Tanlang:</label>
+                        <select id="alKhClass" required>
+                            <option value="">-- Tanlang --</option>
+                            <option value="5">5-sinf</option>
+                            <option value="6">6-sinf</option>
+                            <option value="7">7-sinf</option>
+                            <option value="8">8-sinf</option>
+                            <option value="9">9-sinf</option>
+                            <option value="10">10-sinf</option>
+                            <option value="11">11-sinf</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Fan Tanlang:</label>
+                        <select id="alKhSubject" required>
+                            <option value="">-- Tanlang --</option>
+                            <option value="matematika">Matematika</option>
+                            <option value="fizika">Fizika</option>
+                        </select>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="button" class="submit-btn" onclick="submitAlKhorezmi()">Ro'yxatdan O'tish</button>
+                        <button type="button" class="home-menu-btn" onclick="goToSchoolPlatform()">Orqaga</button>
+                    </div>
+                </form>
+                <div id="alKhMessage"></div>
+            </div>
+
+            <!-- Xalqaro Fan Olimpiadasi -->
+            <div class="card">
+                <div class="card-title">🌍 Xalqaro Fan Olimpiadasi</div>
+                <form id="internationalForm">
+                    <div class="form-group">
+                        <label>FISh (To'liq Ismi Sharifi):</label>
+                        <input type="text" id="intFISH" placeholder="Familiya Ismi Sharifi" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Sinf Tanlang:</label>
+                        <select id="intClass" required>
+                            <option value="">-- Tanlang --</option>
+                            <option value="9">9-sinf</option>
+                            <option value="10">10-sinf</option>
+                            <option value="11">11-sinf</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Fan Tanlang:</label>
+                        <select id="intSubject" required>
+                            <option value="">-- Tanlang --</option>
+                            <option value="matematika">Matematika</option>
+                            <option value="informatika">Informatika</option>
+                            <option value="biologiya">Biologiya</option>
+                            <option value="fizika">Fizika</option>
+                            <option value="geografiya">Geografiya</option>
+                            <option value="ona_tili">Ona tili</option>
+                            <option value="tarix">Tarix</option>
+                        </select>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="button" class="submit-btn" onclick="submitInternational()">Ro'yxatdan O'tish</button>
+                        <button type="button" class="home-menu-btn" onclick="goToSchoolPlatform()">Orqaga</button>
+                    </div>
+                </form>
+                <div id="intMessage"></div>
+            </div>
+        </div>
+
+        <!-- Olimpiadalar ro'yxati -->
+        <div class="olympiad-list">
+            <h3>📋 Ro'yxatdan O'tganlar</h3>
+            <div id="olympiadsList">
+                <p style="font-size: 12px; color: #999;">Yuklanmoqda...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = './backend/api.php';
+
+        function submitSteam() {
+            const fish = document.getElementById('steamFISH').value;
+            const sinf = document.getElementById('steamClass').value;
+            const fan = document.getElementById('steamSubject').value;
+            
+            if (!fish || !sinf || !fan) {
+                showMessage('steam', 'Barcha maydonlarni to\'ldiring!', 'error');
+                return;
+            }
+
+            const data = {
+                action: 'add_olympiad',
+                olympiad_type: 'STEAM',
+                fish: fish,
+                class_name: sinf,
+                subject: fan
+            };
+
+            fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    showMessage('steam', '✅ Muvaffaqiyatli ro\'yxatdan o\'tdingiz!', 'success');
+                    document.getElementById('steamForm').reset();
+                    loadOlympiads();
+                } else {
+                    showMessage('steam', 'Xatolik: ' + (data.error || ''), 'error');
+                }
+            })
+            .catch(err => {
+                console.error('Xatolik:', err);
+                showMessage('steam', 'Saqlash xatosi', 'error');
+            });
+        }
+
+        function submitAlKhorezmi() {
+            const fish = document.getElementById('alKhFISH').value;
+            const sinf = document.getElementById('alKhClass').value;
+            const fan = document.getElementById('alKhSubject').value;
+            
+            if (!fish || !sinf || !fan) {
+                showMessage('alKh', 'Barcha maydonlarni to\'ldiring!', 'error');
+                return;
+            }
+
+            const data = {
+                action: 'add_olympiad',
+                olympiad_type: 'Al-Xorazimiy',
+                fish: fish,
+                class_name: sinf,
+                subject: fan
+            };
+
+            fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    showMessage('alKh', '✅ Muvaffaqiyatli ro\'yxatdan o\'tdingiz!', 'success');
+                    document.getElementById('alKhorezmiForm').reset();
+                    loadOlympiads();
+                } else {
+                    showMessage('alKh', 'Xatolik: ' + (data.error || ''), 'error');
+                }
+            })
+            .catch(err => {
+                console.error('Xatolik:', err);
+                showMessage('alKh', 'Saqlash xatosi', 'error');
+            });
+        }
+
+        function submitInternational() {
+            const fish = document.getElementById('intFISH').value;
+            const sinf = document.getElementById('intClass').value;
+            const fan = document.getElementById('intSubject').value;
+            
+            if (!fish || !sinf || !fan) {
+                showMessage('int', 'Barcha maydonlarni to\'ldiring!', 'error');
+                return;
+            }
+
+            const data = {
+                action: 'add_olympiad',
+                olympiad_type: 'Xalqaro Fan',
+                fish: fish,
+                class_name: sinf,
+                subject: fan
+            };
+
+            fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    showMessage('int', '✅ Muvaffaqiyatli ro\'yxatdan o\'tdingiz!', 'success');
+                    document.getElementById('internationalForm').reset();
+                    loadOlympiads();
+                } else {
+                    showMessage('int', 'Xatolik: ' + (data.error || ''), 'error');
+                }
+            })
+            .catch(err => {
+                console.error('Xatolik:', err);
+                showMessage('int', 'Saqlash xatosi', 'error');
+            });
+        }
+
+        function showMessage(id, msg, type) {
+            const map = {
+                'steam': 'steamMessage',
+                'alKh': 'alKhMessage',
+                'int': 'intMessage'
+            };
+            const el = document.getElementById(map[id]);
+            el.innerHTML = `<div class="message ${type}">${msg}</div>`;
+            setTimeout(() => { el.innerHTML = ''; }, 4000);
+        }
+
+        function loadOlympiads() {
+            fetch(API_URL + '?action=get_olympiads')
+                .then(res => res.json())
+                .then(data => {
+                    const container = document.getElementById('olympiadsList');
+                    if (!Array.isArray(data) || data.length === 0) {
+                        container.innerHTML = '<p style="font-size: 12px; color: #999;">Hali ro\'yxatdan o\'tganlar yo\'q</p>';
+                        return;
+                    }
+
+                    let html = '';
+                    data.forEach(item => {
+                        html += `<div class="list-item">
+                            <strong>${item.olympiad_type}</strong> - ${item.fish} (${item.class_name}-sinf, ${item.subject})
+                        </div>`;
+                    });
+                    container.innerHTML = html;
+                })
+                .catch(err => {
+                    console.error('Load xatosi:', err);
+                    document.getElementById('olympiadsList').innerHTML = '<p style="font-size: 12px; color: #999;">Ma\'lumot yuklanmadi</p>';
+                });
+        }
+
+        function goToSchoolPlatform() {
+            window.location.href = 'index.html';
+        }
+
+        window.onload = function() {
+            loadOlympiads();
+        };
+    </script>
+</body>
+</html>

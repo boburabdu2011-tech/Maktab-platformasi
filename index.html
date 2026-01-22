@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="school.png">
+  <title>2-sonli IMA - Mukamal Platforma</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background: #f0f2f5; color: #333; line-height: 1.6; }
+    
+    header { background: linear-gradient(135deg, #1e3a8a 0%, #2d5cb8 100%); color: white; padding: 25px 15px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    header h1 { font-size: 28px; font-weight: 600; letter-spacing: 0.5px; }
+    
+    .navbar { background: #fff; padding: 15px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border-bottom: 1px solid #e5e7eb; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .nav-btn { background: #f3f4f6; color: #1e3a8a; border: 2px solid #dbeafe; padding: 10px 16px; margin: 0; cursor: pointer; font-weight: 600; font-size: 14px; transition: all 0.3s ease; border-radius: 6px; }
+    .nav-btn:hover { background: #dbeafe; border-color: #1e3a8a; transform: translateY(-2px); }
+    .nav-btn.active { background: #1e3a8a; color: white; border-color: #1e3a8a; }
+    
+    .logout-btn { background: #ef4444 !important; border-color: #ef4444 !important; color: white; float: right; }
+    .logout-btn:hover { background: #dc2626 !important; border-color: #dc2626 !important; }
+    
+    .container { max-width: 1200px; margin: 30px auto; padding: 0 15px; }
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    
+    .card { background: white; padding: 20px; margin-bottom: 20px; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .card h2 { color: #1e3a8a; border-bottom: 2px solid #dbeafe; padding-bottom: 12px; margin-bottom: 15px; font-size: 20px; font-weight: 600; }
+    
+    input, select, textarea { width: 100%; padding: 10px 12px; margin: 8px 0; border: 1px solid #d1d5db; font-size: 14px; border-radius: 6px; font-family: inherit; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #1e3a8a; box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1); }
+    textarea { height: 80px; resize: vertical; }
+    
+    button { background: #1e3a8a; color: white; border: none; padding: 10px 16px; cursor: pointer; margin: 4px; border-radius: 6px; font-weight: 600; font-size: 14px; transition: all 0.3s ease; }
+    button:hover { background: #1e40af; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3); }
+    button.btn-success { background: #10b981; }
+    button.btn-success:hover { background: #059669; }
+    button.btn-danger { background: #ef4444; }
+    button.btn-danger:hover { background: #dc2626; }
+    button.btn-warning { background: #f59e0b; color: white; }
+    button.btn-warning:hover { background: #d97706; }
+    
+    .login-page { display: flex; justify-content: center; align-items: center; min-height: 100vh; background: linear-gradient(135deg, #1e3a8a 0%, #2d5cb8 100%); }
+    .login-box { background: white; padding: 40px; border-radius: 12px; width: 100%; max-width: 380px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+    .login-box h2 { text-align: center; margin-bottom: 28px; font-size: 24px; color: #1e3a8a; font-weight: 600; }
+    .login-box input { width: 100%; padding: 12px; margin: 12px 0; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; }
+    .login-box button { width: 100%; padding: 12px; margin-top: 15px; font-size: 15px; font-weight: 600; }
+    
+    .image-card { padding: 15px; background: #f9fafb; margin: 12px 0; border-left: 4px solid #1e3a8a; border-radius: 6px; }
+    .image-card img { width: 220px; height: 160px; object-fit: cover; border-radius: 6px; margin-bottom: 10px; }
+    .image-info p { margin: 6px 0; font-size: 14px; color: #555; }
+    .image-buttons { margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+    
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; color: #1e3a8a; }
+    
+    .class-section { border-left: 4px solid #10b981; padding-left: 15px; margin: 20px 0; background: #f0fdf4; padding: 15px; border-radius: 6px; }
+    .class-section h3 { font-size: 16px; margin-bottom: 12px; color: #059669; font-weight: 600; }
+    
+    .student-list { list-style: none; }
+    .student-item { display: flex; justify-content: space-between; padding: 12px; background: #f9fafb; margin: 6px 0; border: 1px solid #e5e7eb; border-radius: 6px; transition: all 0.2s; }
+    .student-item:hover { background: #f3f4f6; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    
+    .error { color: #dc2626; margin: 12px 0; padding: 12px; background: #fef2f2; border-left: 4px solid #dc2626; border-radius: 6px; font-weight: 500; }
+    .success { color: #059669; margin: 12px 0; padding: 12px; background: #f0fdf4; border-left: 4px solid #10b981; border-radius: 6px; font-weight: 500; }
+    
+    .hidden { display: none !important; }
+    .teacher-only { display: none; }
+    .teacher-only.active { display: block; }
+    
+    .preview-img { width: 100%; max-width: 400px; margin: 8px 0; }
+  </style>
+</head>
+<body>
+
+<!-- Login Page -->
+<div id="loginPage" class="login-page">
+  <div class="login-box">
+    <h2>🔐 Kirish</h2>
+    <div class="form-group">
+      <label for="passwordInput">Parol:</label>
+      <input type="password" id="passwordInput" placeholder="Parolingizni kiriting" onkeypress="if(event.key==='Enter') login()">
+    </div>
+    <button class="btn-success" onclick="login()" style="width: 100%;">Kirish</button>
+    <div id="loginError" class="error hidden"></div>
+  </div>
+</div>
+
+<!-- Main App -->
+<div id="mainApp" class="hidden">
+  <header>
+    <h1>Qo'shrobot tumani 2-sonli IMA</h1>
+    <button class="logout-btn" onclick="logout()">Chiqish</button>
+  </header>
+  
+  <div class="navbar" style="clear: both;">
+    <button class="nav-btn active" onclick="showSection('home', this)">🏠 Asosiy</button>
+    <button class="nav-btn" onclick="showSection('about', this)">ℹ️ Biz haqimizda</button>
+    <button class="nav-btn" onclick="showSection('news', this)">📰 Yangiliklar</button>
+    <button class="nav-btn" onclick="showSection('schedule', this)">📅 Dars jadvali</button>
+    <button class="nav-btn" onclick="showSection('students', this)">👥 O'quvchilar</button>
+    <button class="nav-btn" onclick="showSection('olympiad', this)">🏆 Olimpiadalar</button>
+  </div>
+  
+  <div class="container">
+    
+    <!-- Home Section -->
+    <div id="home" class="section active">
+      <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center;">
+        <h2 style="border-bottom: 2px solid rgba(255,255,255,0.3); color: white;">Xush Kelibsiz</h2>
+        <p style="font-size: 18px; margin: 20px 0;">Qo'shrobot tumani 2-sonli IMA Platformasi</p>
+        <img src="2-son IMA.jpg" style="width: 100%; max-width: 700px; border-radius: 8px; margin: 20px 0;" onerror="this.style.display='none'">
+        <p style="font-size: 16px;">Bu platforma o'qituvchilar va o'quvchilar uchun mo'ljallangan</p>
+        <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.3); margin: 20px 0;">
+        <p>📍 Samarqand viloyati, Qo'shrobot tumani, Chimmos qishlog'i</p>
+        <p><a href="https://t.me/ITMAQT2IM" target="_blank" style="color: white; text-decoration: none; font-weight: bold;">💬 Telegram kanal: 2-son IMA</a></p>
+      </div>
+    </div>
+    
+    <!-- About Section -->
+    <div id="about" class="section">
+      <div class="card">
+        <h2>ℹ️ Biz haqimizda</h2>
+        
+        <div class="teacher-only">
+          <div class="form-group">
+            <label for="aboutImageFile">Rasm yuklang:</label>
+            <input type="file" id="aboutImageFile" accept="image/*" onchange="previewImage('about')">
+          </div>
+          <img id="aboutImagePreview" class="preview-img hidden">
+          <div class="form-group hidden" id="aboutCommentGroup">
+            <label for="aboutComment">Izoh yozing:</label>
+            <textarea id="aboutComment" placeholder="Rasm haqida izoh yozing..."></textarea>
+          </div>
+          <button class="btn-success hidden" id="aboutAddBtn" onclick="uploadImage('about')">➕ Rasmni Qo'shish</button>
+          <div id="aboutMessage"></div>
+        </div>
+        
+        <div id="aboutImages"></div>
+      </div>
+    </div>
+    
+    <!-- News Section -->
+    <div id="news" class="section">
+      <div class="card">
+        <h2>📰 Yangiliklar</h2>
+        
+        <div class="teacher-only">
+          <div class="form-group">
+            <label for="newsImageFile">Rasm yuklang:</label>
+            <input type="file" id="newsImageFile" accept="image/*" onchange="previewImage('news')">
+          </div>
+          <img id="newsImagePreview" class="preview-img hidden">
+          <div class="form-group hidden" id="newsCommentGroup">
+            <label for="newsComment">Izoh yozing:</label>
+            <textarea id="newsComment" placeholder="Rasm haqida izoh yozing..."></textarea>
+          </div>
+          <button class="btn-success hidden" id="newsAddBtn" onclick="uploadImage('news')">➕ Rasmni Qo'shish</button>
+          <div id="newsMessage"></div>
+        </div>
+        
+        <div id="newsImages"></div>
+      </div>
+    </div>
+    
+    <!-- Schedule Section -->
+    <div id="schedule" class="section">
+      <div class="card">
+        <h2>📅 Dars jadvali</h2>
+        
+        <div class="teacher-only">
+          <div class="form-group">
+            <label for="scheduleClass">Sinf tanlang:</label>
+            <select id="scheduleClass">
+              <option value="">-- Sinf tanlang --</option>
+              <option value="5A">5-A sinf</option>
+              <option value="5B">5-B sinf</option>
+              <option value="6A">6-A sinf</option>
+              <option value="6B">6-B sinf</option>
+              <option value="7A">7-A sinf</option>
+              <option value="7B">7-B sinf</option>
+              <option value="8A">8-A sinf</option>
+              <option value="8B">8-B sinf</option>
+              <option value="9A">9-A sinf</option>
+              <option value="9B">9-B sinf</option>
+              <option value="10A">10-A sinf</option>
+              <option value="10B">10-B sinf</option>
+              <option value="11A">11-A sinf</option>
+              <option value="11B">11-B sinf</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="scheduleImageFile">Rasm yuklang:</label>
+            <input type="file" id="scheduleImageFile" accept="image/*" onchange="previewImage('schedule')">
+          </div>
+          <img id="scheduleImagePreview" class="preview-img hidden">
+          <div class="form-group hidden" id="scheduleCommentGroup">
+            <label for="scheduleComment">Izoh yozing:</label>
+            <textarea id="scheduleComment" placeholder="Rasm haqida izoh yozing..."></textarea>
+          </div>
+          <button class="btn-success hidden" id="scheduleAddBtn" onclick="uploadImage('schedule')">➕ Rasmni Qo'shish</button>
+          <div id="scheduleMessage"></div>
+        </div>
+        
+        <div id="scheduleImages"></div>
+      </div>
+    </div>
+    
+    <!-- Students Section -->
+    <div id="students" class="section">
+      <div class="card">
+        <h2>👥 O'quvchilar</h2>
+        
+        <div class="teacher-only">
+          <div class="form-group">
+            <label for="studentClass">Sinf tanlang:</label>
+            <select id="studentClass">
+              <option value="">-- Sinf tanlang --</option>
+              <option value="5A">5-A sinf</option>
+              <option value="5B">5-B sinf</option>
+              <option value="6A">6-A sinf</option>
+              <option value="6B">6-B sinf</option>
+              <option value="7A">7-A sinf</option>
+              <option value="7B">7-B sinf</option>
+              <option value="8A">8-A sinf</option>
+              <option value="8B">8-B sinf</option>
+              <option value="9A">9-A sinf</option>
+              <option value="9B">9-B sinf</option>
+              <option value="10A">10-A sinf</option>
+              <option value="10B">10-B sinf</option>
+              <option value="11A">11-A sinf</option>
+              <option value="11B">11-B sinf</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="studentName">O'quvchi ismi:</label>
+            <input type="text" id="studentName" placeholder="Ism va familiya">
+          </div>
+          <button class="btn-success" onclick="addStudent()">➕ O'quvchi Qo'shish</button>
+          <div id="studentMessage"></div>
+        </div>
+        
+        <div id="studentsList"></div>
+      </div>
+    </div>
+    
+    <!-- Olympiad Section -->
+    <div id="olympiad" class="section">
+      <div class="card" style="text-align: center;">
+        <h2>🏆 Olimpiadalar</h2>
+        <p style="font-size: 18px; margin: 20px 0;">Olimpiadalar platformasiga o'tish:</p>
+        <button onclick="goToOlympiad()" style="padding: 15px 30px; font-size: 16px;">Olimpiadalar Platformasi</button>
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+<script>
+  const API_URL = './backend/api.php';
+  let userRole = '';
+  let userPassword = '';
+
+  // Login
+  function login() {
+    const password = document.getElementById('passwordInput').value;
+    if (!password) {
+      showError('loginError', 'Parol kiriting');
+      return;
+    }
+
+    if (password === 'Oqtuvchi234') {
+      userRole = 'teacher';
+      userPassword = password;
+      loginSuccess();
+    } else if (password === 'Oquvchi123') {
+      userRole = 'student';
+      userPassword = password;
+      loginSuccess();
+    } else {
+      showError('loginError', 'Noto\'g\'ri parol');
+    }
+  }
+
+  function loginSuccess() {
+    localStorage.setItem('userRole', userRole);
+    localStorage.setItem('userPassword', userPassword);
+    
+    document.getElementById('loginPage').classList.add('hidden');
+    document.getElementById('mainApp').classList.remove('hidden');
+    document.getElementById('loginError').classList.add('hidden');
+    
+    setupUI();
+    loadAllData();
+  }
+
+  // Logout
+  function logout() {
+    localStorage.removeItem('userRole');
+    localStorage.removeItem('userPassword');
+    userRole = '';
+    userPassword = '';
+    document.getElementById('loginPage').classList.remove('hidden');
+    document.getElementById('mainApp').classList.add('hidden');
+    document.getElementById('passwordInput').value = '';
+    document.getElementById('loginError').classList.add('hidden');
+  }
+
+  // Setup UI based on role
+  function setupUI() {
+    const teacherElements = document.querySelectorAll('.teacher-only');
+    if (userRole === 'teacher') {
+      teacherElements.forEach(el => el.classList.add('active'));
+    } else {
+      teacherElements.forEach(el => el.classList.remove('active'));
+    }
+  }
+
+  // Show section
+  function showSection(sectionId, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(sectionId).classList.add('active');
+    
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Preview image
+  function previewImage(type) {
+    const fileInput = document.getElementById(type + 'ImageFile');
+    const preview = document.getElementById(type + 'ImagePreview');
+    const commentGroup = document.getElementById(type + 'CommentGroup');
+    const addBtn = document.getElementById(type + 'AddBtn');
+
+    if (fileInput.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        preview.src = e.target.result;
+        preview.classList.remove('hidden');
+        commentGroup.classList.remove('hidden');
+        addBtn.classList.remove('hidden');
+      };
+      reader.readAsDataURL(fileInput.files[0]);
+    }
+  }
+
+  // Upload image
+  function uploadImage(type) {
+    const fileInput = document.getElementById(type + 'ImageFile');
+    const comment = document.getElementById(type + 'Comment').value;
+    
+    if (!fileInput.files[0]) {
+      showMessage(type, 'Rasm tanlang', 'error');
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('file', fileInput.files[0]);
+    formData.append('comment', comment);
+    formData.append('action', type + '_image_upload');
+    if (type === 'schedule') {
+      formData.append('class_name', document.getElementById('scheduleClass').value);
+    }
+    formData.append('password', userPassword);
+
+    fetch(API_URL, {
+      method: 'POST',
+      body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        showMessage(type, 'Rasm muvaffaqiyatli qo\'shildi ✅', 'success');
+        fileInput.value = '';
+        document.getElementById(type + 'ImagePreview').classList.add('hidden');
+        document.getElementById(type + 'CommentGroup').classList.add('hidden');
+        document.getElementById(type + 'AddBtn').classList.add('hidden');
+        document.getElementById(type + 'Comment').value = '';
+        if (type === 'schedule') document.getElementById('scheduleClass').value = '';
+        loadImages(type);
+      } else {
+        showMessage(type, 'Xatolik: ' + (data.error || 'Noma\'lum xatolik'), 'error');
+      }
+    })
+    .catch(err => {
+      console.error('Upload xatosi:', err);
+      showMessage(type, 'Xatolik: ' + err.message, 'error');
+    });
+  }
+
+  // Load images
+  function loadImages(type) {
+    const container = type === 'about' ? document.getElementById('aboutImages') :
+                      type === 'news' ? document.getElementById('newsImages') :
+                      document.getElementById('scheduleImages');
+
+    container.innerHTML = '<p>Yuklanmoqda...</p>';
+
+    fetch(API_URL + '?action=' + type + '_images')
+      .then(res => res.json())
+      .then(data => {
+        container.innerHTML = '';
+        if (!Array.isArray(data)) data = [];
+    
+    if (type === 'schedule') {
+      const classes = ['5A', '5B', '6A', '6B', '7A', '7B', '8A', '8B', '9A', '9B', '10A', '10B', '11A', '11B'];
+      classes.forEach(cls => {
+        const classData = data.filter(item => item.class_name === cls);
+        if (classData.length > 0) {
+          const classDiv = document.createElement('div');
+          classDiv.className = 'class-section';
+          classDiv.innerHTML = `<h3>${cls} sinf jadvali</h3>`;
+          
+          classData.forEach(item => {
+            classDiv.appendChild(createImageCard(item, type));
+          });
+          
+          container.appendChild(classDiv);
+        }
+      });
+    } else {
+      data.forEach(item => {
+        container.appendChild(createImageCard(item, type));
+      });
+    }
+      })
+      .catch(err => {
+        console.error('Load xatosi:', err);
+        container.innerHTML = '<p class="error">Ma\'lumot yuklanmadi</p>';
+      });
+  }
+
+  // Create image card
+  function createImageCard(item, type) {
+    const card = document.createElement('div');
+    card.className = 'image-card';
+    
+    const img = document.createElement('img');
+    img.src = item.image_url;
+    img.onerror = function() { this.src = 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect fill=%22%23ccc%22 width=%22300%22 height=%22250%22/%3E%3C/svg%3E'; };
+    
+    const info = document.createElement('div');
+    info.className = 'image-info';
+    
+    const comment = document.createElement('p');
+    comment.textContent = item.comment || 'Izoh yo\'q';
+    info.appendChild(comment);
+    
+    if (userRole === 'teacher') {
+      const buttonDiv = document.createElement('div');
+      buttonDiv.className = 'image-buttons';
+      
+      const editBtn = document.createElement('button');
+      editBtn.textContent = '✏️ Tahrirlash';
+      editBtn.className = 'btn-warning';
+      editBtn.onclick = () => editImage(type, item.id, item.comment);
+      
+      const deleteBtn = document.createElement('button');
+      deleteBtn.textContent = '🗑️ O\'chirish';
+      deleteBtn.className = 'btn-danger';
+      deleteBtn.onclick = () => deleteImage(type, item.id);
+      
+      buttonDiv.appendChild(editBtn);
+      buttonDiv.appendChild(deleteBtn);
+      info.appendChild(buttonDiv);
+    }
+    
+    card.appendChild(img);
+    card.appendChild(info);
+    return card;
+  }
+
+  // Edit image comment
+  function editImage(type, id, oldComment) {
+    const newComment = prompt('Izohni tahrirlang:', oldComment || '');
+    if (newComment === null) return;
+
+    fetch(API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Password': userPassword
+      },
+      body: JSON.stringify({
+        action: type + '_image_edit',
+        id: id,
+        comment: newComment
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        loadImages(type);
+      } else {
+        alert('Xatolik: ' + (data.error || 'Tahrir xatosi'));
+      }
+    })
+    .catch(err => console.error('Edit xatosi:', err));
+  }
+
+  // Delete image
+  function deleteImage(type, id) {
+    if (!confirm('O\'chirishni tasdiqlaysizmi?')) return;
+
+    fetch(API_URL + '?action=' + type + '_image_delete&id=' + id + '&password=' + encodeURIComponent(userPassword), {
+      method: 'GET'
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        loadImages(type);
+      } else {
+        alert('Xatolik: ' + (data.error || 'O\'chirilmadi'));
+      }
+    })
+    .catch(err => {
+      console.error('Delete xatosi:', err);
+      alert('O\'chirish xatosi');
+    });
+  }
+
+  // Add student
+  function addStudent() {
+    const classSelect = document.getElementById('studentClass').value;
+    const studentName = document.getElementById('studentName').value;
+
+    if (!classSelect) {
+      showMessage('student', 'Sinf tanlang', 'error');
+      return;
+    }
+    if (!studentName.trim()) {
+      showMessage('student', 'O\'quvchi ismini kiriting', 'error');
+      return;
+    }
+
+    fetch(API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Password': userPassword
+      },
+      body: JSON.stringify({
+        action: 'add_student',
+        class_name: classSelect,
+        student_name: studentName
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        showMessage('student', 'O\'quvchi muvaffaqiyatli qo\'shildi ✅', 'success');
+        document.getElementById('studentName').value = '';
+        document.getElementById('studentClass').value = '';
+        loadStudents();
+      } else {
+        showMessage('student', 'Xatolik: ' + (data.error || 'Noma\'lum xatolik'), 'error');
+      }
+    })
+    .catch(err => {
+      console.error('Add student xatosi:', err);
+      showMessage('student', 'Xatolik: ' + err.message, 'error');
+    });
+  }
+
+  // Load students
+  function loadStudents() {
+    const container = document.getElementById('studentsList');
+    container.innerHTML = '<p>Yuklanmoqda...</p>';
+
+    fetch(API_URL + '?action=get_students')
+      .then(res => res.json())
+      .then(data => {
+        if (!Array.isArray(data)) data = [];
+        container.innerHTML = '';
+
+    const classes = ['5A', '5B', '6A', '6B', '7A', '7B', '8A', '8B', '9A', '9B', '10A', '10B', '11A', '11B'];
+    
+    classes.forEach(cls => {
+      const classData = data.filter(item => item.class_name === cls);
+      if (classData.length > 0) {
+        const classDiv = document.createElement('div');
+        classDiv.className = 'class-section';
+        classDiv.innerHTML = `<h3>${cls} sinf o'quvchilari (${classData.length})</h3>`;
+        
+        const list = document.createElement('ul');
+        list.className = 'student-list';
+        
+        classData.forEach(student => {
+          const li = document.createElement('li');
+          li.className = 'student-item';
+          
+          const span = document.createElement('span');
+          span.textContent = student.student_name;
+          li.appendChild(span);
+          
+          if (userRole === 'teacher') {
+            const editBtn = document.createElement('button');
+            editBtn.textContent = '✏️ Tahrirlash';
+            editBtn.className = 'btn-warning';
+            editBtn.style.padding = '5px 10px';
+            editBtn.onclick = () => editStudent(student.id, student.student_name);
+            li.appendChild(editBtn);
+            
+            const btn = document.createElement('button');
+            btn.textContent = 'O\'chirish';
+            btn.className = 'btn-danger';
+            btn.style.padding = '5px 10px';
+            btn.onclick = () => deleteStudent(student.id);
+            li.appendChild(btn);
+          }
+          
+          list.appendChild(li);
+        });
+        
+        classDiv.appendChild(list);
+        container.appendChild(classDiv);
+      }
+      });
+      })
+      .catch(err => {
+        console.error('Load students xatosi:', err);
+        container.innerHTML = '<p class="error">Ma\'lumot yuklanmadi</p>';
+      });
+  }
+
+  // Delete student
+  function deleteStudent(id) {
+    if (!confirm('O\'chirishni tasdiqlaysizmi?')) return;
+
+    fetch(API_URL + '?action=delete_student&id=' + id + '&password=' + encodeURIComponent(userPassword), {
+      method: 'GET'
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        loadStudents();
+      } else {
+        alert('Xatolik: ' + (data.error || 'O\'chirilmadi'));
+      }
+    })
+    .catch(err => {
+      console.error('Delete xatosi:', err);
+      alert('O\'chirish xatosi');
+    });
+  }
+
+  // Edit student name
+  function editStudent(id, oldName) {
+    const newName = prompt('O\'quvchi ismini tahrirlang:', oldName);
+    if (newName === null || !newName.trim()) return;
+
+    fetch(API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Password': userPassword
+      },
+      body: JSON.stringify({
+        action: 'edit_student',
+        id: id,
+        student_name: newName
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        loadStudents();
+      } else {
+        alert('Xatolik: ' + (data.error || 'Tahrir xatosi'));
+      }
+    })
+    .catch(err => console.error('Edit student xatosi:', err));
+  }
+
+  // Show message
+  function showMessage(type, msg, msgType) {
+    const messageEl = document.getElementById(type + 'Message');
+    messageEl.innerHTML = `<div class="${msgType === 'error' ? 'error' : 'success'}">${msg}</div>`;
+    setTimeout(() => {
+      messageEl.innerHTML = '';
+    }, 5000);
+  }
+
+  // Show error
+  function showError(elementId, msg) {
+    const el = document.getElementById(elementId);
+    el.textContent = msg;
+    el.classList.remove('hidden');
+  }
+
+  // Load all data
+  function loadAllData() {
+    loadImages('about');
+    loadImages('news');
+    loadImages('schedule');
+    loadStudents();
+  }
+
+  // Go to olympiad
+  function goToOlympiad() {
+    window.location.href = 'OLIMP.html';
+  }
+
+  // Check if user is logged in on page load
+  window.onload = function() {
+    const savedRole = localStorage.getItem('userRole');
+    const savedPassword = localStorage.getItem('userPassword');
+    
+    if (savedRole && savedPassword) {
+      userRole = savedRole;
+      userPassword = savedPassword;
+      document.getElementById('loginPage').classList.add('hidden');
+      document.getElementById('mainApp').classList.remove('hidden');
+      setupUI();
+      loadAllData();
+    }
+  };
+</script>
+
+</body>
+</html>
